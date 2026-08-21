@@ -1,0 +1,27 @@
+EcoPulse is a responsive sustainability web application that helps users monitor simulated home-energy usage, estimate their carbon footprint, and plan eco-friendly improvements. It features an interactive smart-meter dashboard, Chart.js visualizations, appliance controls, personalized recommendations, savings calculations, local plan storage, and contact tools. Built with HTML, CSS, JavaScript, Bootstrap, and Font Awesome.
+
+
+
+
+
+
+Excited to share my latest project — **EcoPulse** 🌱⚡
+
+EcoPulse is a responsive sustainability web application designed to help users monitor simulated household energy consumption, calculate their carbon footprint, and plan eco-friendly improvements.
+
+Key features include:
+
+- Interactive smart-energy dashboard
+- Live energy and community statistics
+- Carbon footprint calculator
+- Personalized sustainability recommendations
+- Green savings planner
+- Appliance usage controls
+- Responsive design for all devices
+- Local storage for saving plans
+
+**Tech Stack:** HTML5, CSS3, JavaScript, Bootstrap 5, Chart.js, Font Awesome
+
+This project helped me strengthen my frontend development skills while exploring how technology can encourage smarter and more sustainable living.
+
+#EcoPulse #WebDevelopment #FrontendDevelopment #JavaScript #HTML5 #CSS3 #Bootstrap #ChartJS #ResponsiveDesign #Sustainability #GreenTechnology #CodingProject

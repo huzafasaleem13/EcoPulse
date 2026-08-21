@@ -1,0 +1,1691 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      EcoPulse - Smart Green Energy Home Dashboard & Sustainability Planner
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <link rel="stylesheet" href="EcoPulse.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+
+  <body>
+    <div class="toast-container">
+      <div
+        id="ecoToast"
+        class="toast align-items-center text-white bg-dark border-0"
+        role="alert"
+        aria-live="assertive"
+        aria-atomic="true"
+      >
+        <div class="d-flex">
+          <div class="toast-body d-flex align-items-center gap-2">
+            <i class="fa-solid fa-circle-check text-success fs-5"></i>
+            <span id="toastMessage">Dynamic notification message here</span>
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white m-auto me-2"
+            data-bs-dismiss="toast"
+            aria-label="Close"
+          ></button>
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg sticky-top" id="mainNavbar">
+      <div class="container">
+        <a class="navbar-brand" href="#home" onclick="switchView('home')">
+          <i class="fa-solid fa-leaf"></i>
+          <span>EcoPulse</span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item">
+              <a
+                class="nav-link active"
+                id="nav-home"
+                href="#home"
+                onclick="switchView('home')"
+              >
+                <i class="fa-solid fa-house me-1"></i>Home
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="nav-dashboard"
+                href="#dashboard"
+                onclick="switchView('dashboard')"
+              >
+                <i class="fa-solid fa-gauge-high me-1"></i>My EcoDashboard
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="nav-calculator"
+                href="#calculator"
+                onclick="switchView('calculator')"
+              >
+                <i class="fa-solid fa-calculator me-1"></i>Carbon Calculator
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="nav-planner"
+                href="#planner"
+                onclick="switchView('planner')"
+              >
+                <i class="fa-solid fa-list-check me-1"></i>Savings Planner
+              </a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link"
+                id="nav-contact"
+                href="#contact"
+                onclick="switchView('contact')"
+              >
+                <i class="fa-solid fa-envelope me-1"></i>Contact Us
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="flex-grow-1">
+      <section id="view-home" class="app-view active">
+        <div
+          class="py-5 bg-gradient-hero"
+          style="
+            background: linear-gradient(
+              180deg,
+              rgba(16, 185, 129, 0.08) 0%,
+              rgba(248, 250, 252, 0) 100%
+            );
+          "
+        >
+          <div class="container">
+            <div class="row align-items-center py-4 py-md-5">
+              <div class="col-lg-6 mb-4 mb-lg-0">
+                <span
+                  class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-semibold mb-3"
+                >
+                  <i class="fa-solid fa-sparkles me-1"></i> Empowering Green
+                  Living
+                </span>
+                <h1 class="display-4 mb-3 text-dark">
+                  Track, Reduce, and Save on Smart Energy
+                </h1>
+                <p class="lead text-secondary mb-4">
+                  EcoPulse integrates with your home's smart meter to provide a
+                  stunning, real-time energy balance. Plan green actions,
+                  measure carbon impact, and slash your electricity bills with
+                  our interactive tools.
+                </p>
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                  <a
+                    href="#dashboard"
+                    onclick="switchView('dashboard')"
+                    class="btn btn-primary-custom d-flex align-items-center justify-content-center gap-2"
+                  >
+                    <i class="fa-solid fa-gauge-high"></i> Open My Dashboard
+                  </a>
+                  <a
+                    href="#calculator"
+                    onclick="switchView('calculator')"
+                    class="btn btn-outline-custom d-flex align-items-center justify-content-center gap-2"
+                  >
+                    <i class="fa-solid fa-calculator"></i> Calculate Footprint
+                  </a>
+                </div>
+              </div>
+              <div class="col-lg-6">
+                <div class="position-relative">
+                  <img
+                    src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=800"
+                    alt="Solar Panels Sustainable Energy"
+                    class="img-fluid rounded-4 shadow-lg"
+                    style="object-fit: cover; height: 380px; width: 100%"
+                    referrerpolicy="no-referrer"
+                  />
+                  <div
+                    class="position-absolute bottom-3 start-3 bg-white p-3 rounded-3 shadow border border-light d-flex align-items-center gap-3"
+                    style="max-width: 280px; bottom: 20px; left: 20px"
+                  >
+                    <div
+                      class="icon-solar eco-card-icon rounded-circle flex-shrink-0"
+                    >
+                      <i class="fa-solid fa-solar-panel fs-4"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-0 fw-bold">Live Power Mix</h6>
+                      <small class="text-success fw-semibold"
+                        ><i class="fa-solid fa-circle-arrow-up me-1"></i>78%
+                        Clean Energy</small
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container py-4 mb-5">
+          <div class="eco-card bg-dark text-white p-4">
+            <div class="row align-items-center">
+              <div class="col-md-3 mb-3 mb-md-0">
+                <h4 class="mb-1 text-white">
+                  <i class="fa-solid fa-globe text-success me-2"></i>Global
+                  Impact
+                </h4>
+                <p class="text-secondary mb-0 small">
+                  Real-time live telemetry of EcoPulse communities savings.
+                </p>
+              </div>
+              <div
+                class="col-md-3 col-6 mb-3 mb-md-0 text-center border-start border-secondary border-opacity-25"
+              >
+                <div class="stat-value text-success" id="comm-co2">
+                  2,481,250
+                </div>
+                <div class="stat-label text-secondary small">
+                  CO2 Saved (kg)
+                </div>
+              </div>
+              <div
+                class="col-md-3 col-6 mb-3 mb-md-0 text-center border-start border-secondary border-opacity-25"
+              >
+                <div class="stat-value text-primary" id="comm-money">
+                  $620,312
+                </div>
+                <div class="stat-label text-secondary small">
+                  Total Dollars Saved
+                </div>
+              </div>
+              <div
+                class="col-md-3 text-center border-start border-secondary border-opacity-25"
+              >
+                <div class="stat-value text-warning" id="comm-trees">
+                  103,385
+                </div>
+                <div class="stat-label text-secondary small">
+                  Tree Equivalents
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container py-4 mb-5">
+          <div class="text-center mb-5">
+            <h2 class="h1">Intelligent Sustainability Ecosystem</h2>
+            <p class="text-secondary mx-auto" style="max-width: 600px">
+              Control, measure, and plan. Everything you need to transition to
+              carbon neutrality, powered by beautiful responsive client-side
+              intelligence.
+            </p>
+          </div>
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="eco-card h-100 d-flex flex-column">
+                <div class="icon-solar eco-card-icon mb-3">
+                  <i class="fa-solid fa-gauge-high"></i>
+                </div>
+                <h4 class="h5">Smart Meter Home Sync</h4>
+                <p class="text-secondary small flex-grow-1">
+                  Visualize real-time solar generation, home energy drain, grid
+                  exports, and storage reserves. Dynamically toggle heavy smart
+                  appliances to calculate impact on the fly.
+                </p>
+                <a
+                  href="#dashboard"
+                  onclick="switchView('dashboard')"
+                  class="text-success fw-bold text-decoration-none small mt-3"
+                  >Explore Smart Dashboard
+                  <i class="fa-solid fa-chevron-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="eco-card h-100 d-flex flex-column">
+                <div class="icon-battery eco-card-icon mb-3">
+                  <i class="fa-solid fa-calculator"></i>
+                </div>
+                <h4 class="h5">Smart Carbon Audit</h4>
+                <p class="text-secondary small flex-grow-1">
+                  Walk through a quick 3-step modern wizard estimating your
+                  annual transportation, energy, and food footprint. Get
+                  customized environmental recommendations based on your
+                  results.
+                </p>
+                <a
+                  href="#calculator"
+                  onclick="switchView('calculator')"
+                  class="text-success fw-bold text-decoration-none small mt-3"
+                  >Start Carbon Audit
+                  <i class="fa-solid fa-chevron-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="eco-card h-100 d-flex flex-column">
+                <div class="icon-water eco-card-icon mb-3">
+                  <i class="fa-solid fa-lightbulb"></i>
+                </div>
+                <h4 class="h5">Green Savings Planner</h4>
+                <p class="text-secondary small flex-grow-1">
+                  Plan long-term home adjustments. Choose from insulation,
+                  solar, heat pumps, or behavior modifications. Dynamic tracker
+                  aggregates your combined budget savings and carbon cuts.
+                </p>
+                <a
+                  href="#planner"
+                  onclick="switchView('planner')"
+                  class="text-success fw-bold text-decoration-none small mt-3"
+                  >Open Sustainability Planner
+                  <i class="fa-solid fa-chevron-right ms-1"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="container py-4 mb-5">
+          <div
+            class="p-5 rounded-4 bg-success-subtle text-dark border border-success-subtle"
+          >
+            <div class="row align-items-center">
+              <div class="col-lg-8">
+                <h3 class="fw-bold mb-2">
+                  Ready to take control of your smart home energy?
+                </h3>
+                <p class="mb-0 text-secondary">
+                  Join over 12,000+ zero-carbon households currently active on
+                  the EcoPulse network.
+                </p>
+              </div>
+              <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                <a
+                  href="#dashboard"
+                  onclick="switchView('dashboard')"
+                  class="btn btn-primary-custom px-4 py-2"
+                  >Get Started Free</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-dashboard" class="app-view">
+        <div class="container py-5">
+          <div
+            class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center mb-4"
+          >
+            <div>
+              <h1 class="mb-1">Home Smart Meter</h1>
+              <p class="text-secondary mb-0">
+                <span class="pulse-indicator me-1"></span> Live Smart Meter
+                Balance • Updated 1s ago
+              </p>
+            </div>
+            <div class="mt-3 mt-sm-0">
+              <span
+                class="badge bg-white text-dark border p-2 px-3 rounded shadow-sm"
+              >
+                <i class="fa-solid fa-house-laptop text-success me-1"></i> Main
+                Hub Online
+              </span>
+            </div>
+          </div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-xl-3 col-sm-6">
+              <div class="eco-card">
+                <div class="eco-card-header">
+                  <span class="stat-label">Solar Generation</span>
+                  <div class="eco-card-icon icon-solar">
+                    <i class="fa-solid fa-solar-panel"></i>
+                  </div>
+                </div>
+                <div class="stat-value text-warning" id="dash-solar">
+                  4.50 kW
+                </div>
+                <p class="mb-0 small text-success fw-semibold mt-1">
+                  <i class="fa-solid fa-sun-bright me-1"></i> Direct Peak Sun
+                </p>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-sm-6">
+              <div class="eco-card">
+                <div class="eco-card-header">
+                  <span class="stat-label">Home Usage</span>
+                  <div class="eco-card-icon icon-battery">
+                    <i class="fa-solid fa-plug"></i>
+                  </div>
+                </div>
+                <div class="stat-value text-dark" id="dash-usage">2.40 kW</div>
+                <p class="mb-0 small text-secondary mt-1">
+                  Current appliance draw
+                </p>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-sm-6">
+              <div class="eco-card">
+                <div class="eco-card-header">
+                  <span class="stat-label">Battery Level</span>
+                  <div class="eco-card-icon icon-battery">
+                    <i class="fa-solid fa-battery-three-quarters"></i>
+                  </div>
+                </div>
+                <div class="stat-value text-success" id="dash-battery">78%</div>
+                <p class="mb-0 small text-success fw-semibold mt-1">
+                  <i class="fa-solid fa-bolt-lightning me-1"></i> Charging
+                  (Solar)
+                </p>
+              </div>
+            </div>
+
+            <div class="col-xl-3 col-sm-6">
+              <div class="eco-card">
+                <div class="eco-card-header">
+                  <span class="stat-label">Grid Net Flow</span>
+                  <div class="eco-card-icon icon-grid">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                  </div>
+                </div>
+                <div class="stat-value text-primary" id="dash-net">
+                  -2.10 kW
+                </div>
+                <p
+                  class="mb-0 small text-success fw-semibold mt-1"
+                  id="dash-net-status"
+                >
+                  <i class="fa-solid fa-circle-arrow-up me-1"></i> Exporting
+                  Surplus
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <div class="eco-card h-100">
+                <div
+                  class="d-flex justify-content-between align-items-center mb-4"
+                >
+                  <h3 class="h5 mb-0">
+                    <i class="fa-solid fa-chart-line text-success me-2"></i
+                    >Energy Balance Balance
+                  </h3>
+                  <div
+                    class="btn-group btn-group-sm"
+                    role="group"
+                    aria-label="Time scale"
+                  >
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary active"
+                      onclick="updateChartScale('day', this)"
+                    >
+                      Live
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      onclick="updateChartScale('week', this)"
+                    >
+                      7 Days
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-outline-secondary"
+                      onclick="updateChartScale('month', this)"
+                    >
+                      30 Days
+                    </button>
+                  </div>
+                </div>
+
+                <div style="position: relative; height: 320px; width: 100%">
+                  <canvas id="energyBalanceChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="eco-card h-100">
+                <h3 class="h5 mb-2">
+                  <i class="fa-solid fa-house-laptop text-success me-2"></i
+                  >Smart Appliances
+                </h3>
+                <p class="text-secondary small mb-4">
+                  Toggle household appliances to see your solar balance change
+                  instantly.
+                </p>
+
+                <div class="d-flex flex-column gap-3">
+                  <div class="appliance-switch active" id="switch-ac-card">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="icon-water eco-card-icon rounded-circle">
+                        <i class="fa-solid fa-snowflake"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0 fw-bold">Air Conditioner</h6>
+                        <small class="text-secondary"
+                          >Consumption: 1.50 kW</small
+                        >
+                      </div>
+                    </div>
+                    <div class="form-check form-switch mb-0">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        id="switch-ac"
+                        checked
+                        onchange="toggleAppliance('ac')"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="appliance-switch" id="switch-ev-card">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="icon-solar eco-card-icon rounded-circle">
+                        <i class="fa-solid fa-car-battery"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0 fw-bold">EV Charger (Level 2)</h6>
+                        <small class="text-secondary"
+                          >Consumption: 3.20 kW</small
+                        >
+                      </div>
+                    </div>
+                    <div class="form-check form-switch mb-0">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        id="switch-ev"
+                        onchange="toggleAppliance('ev')"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="appliance-switch active" id="switch-lights-card">
+                    <div class="d-flex align-items-center gap-3">
+                      <div
+                        class="icon-solar eco-card-icon rounded-circle"
+                        style="
+                          background-color: rgba(250, 204, 21, 0.1);
+                          color: #eab308;
+                        "
+                      >
+                        <i class="fa-solid fa-lightbulb"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0 fw-bold">Smart Lights (LED)</h6>
+                        <small class="text-secondary"
+                          >Consumption: 0.15 kW</small
+                        >
+                      </div>
+                    </div>
+                    <div class="form-check form-switch mb-0">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        id="switch-lights"
+                        checked
+                        onchange="toggleAppliance('lights')"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="appliance-switch active" id="switch-washer-card">
+                    <div class="d-flex align-items-center gap-3">
+                      <div class="icon-grid eco-card-icon rounded-circle">
+                        <i class="fa-solid fa-shirt"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0 fw-bold">Washing Machine</h6>
+                        <small class="text-secondary"
+                          >Consumption: 0.75 kW</small
+                        >
+                      </div>
+                    </div>
+                    <div class="form-check form-switch mb-0">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        role="switch"
+                        id="switch-washer"
+                        checked
+                        onchange="toggleAppliance('washer')"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  class="mt-4 p-3 rounded bg-light border"
+                  id="dashboard-notice"
+                >
+                  <div class="d-flex gap-2">
+                    <i class="fa-solid fa-circle-info text-success mt-1"></i>
+                    <p class="mb-0 small text-secondary">
+                      Your household is currently generating a solar surplus.
+                      Surplus energy is being sold back to the state grid at
+                      $0.12/kWh.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-calculator" class="app-view">
+        <div class="container py-5">
+          <div class="text-center mb-5">
+            <h1>Carbon Footprint Audit</h1>
+            <p class="text-secondary mx-auto" style="max-width: 600px">
+              An interactive 3-step audit estimating your annual carbon
+              emissions. Complete the form to discover your total impact and
+              personalized mitigation tips.
+            </p>
+          </div>
+
+          <div class="row justify-content-center">
+            <div class="col-lg-8">
+              <div class="eco-card p-4">
+                <div class="step-indicators">
+                  <div class="step-indicator active" id="indicator-1">1</div>
+                  <div class="step-indicator" id="indicator-2">2</div>
+                  <div class="step-indicator" id="indicator-3">3</div>
+                  <div class="step-indicator" id="indicator-4">
+                    <i class="fa-solid fa-chart-pie"></i>
+                  </div>
+                </div>
+
+                <div class="wizard-step active" id="step-1">
+                  <h4 class="mb-3 text-dark">
+                    <i class="fa-solid fa-car text-success me-2"></i>Step 1:
+                    Transportation
+                  </h4>
+                  <p class="text-secondary small mb-4">
+                    Let's estimate your transport habits. Emissions vary greatly
+                    based on vehicle fuel types.
+                  </p>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >What is your primary mode of transit?</label
+                    >
+                    <select class="form-select py-3" id="calc-transit">
+                      <option value="none">
+                        Walk, Cycle, or Public Transit Only
+                      </option>
+                      <option value="gas" selected>
+                        Standard Gasoline Car
+                      </option>
+                      <option value="hybrid">
+                        Hybrid / High-Efficiency Car
+                      </option>
+                      <option value="ev">Electric Vehicle (EV)</option>
+                      <option value="suv">Large SUV / Truck</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >Average weekly distance traveled (miles)</label
+                    >
+                    <div class="d-flex align-items-center gap-3">
+                      <input
+                        type="range"
+                        class="form-range"
+                        min="0"
+                        max="600"
+                        step="20"
+                        value="150"
+                        id="calc-miles-range"
+                        oninput="
+                          document.getElementById('calc-miles-val').innerText =
+                            this.value
+                        "
+                      />
+                      <span
+                        class="badge bg-success-subtle text-success fs-6 px-3 py-2 text-nowrap"
+                        ><span id="calc-miles-val">150</span> mi</span
+                      >
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >How many roundtrip flights do you take annually?</label
+                    >
+                    <div class="d-flex align-items-center gap-3">
+                      <input
+                        type="range"
+                        class="form-range"
+                        min="0"
+                        max="15"
+                        step="1"
+                        value="2"
+                        id="calc-flights-range"
+                        oninput="
+                          document.getElementById(
+                            'calc-flights-val',
+                          ).innerText = this.value
+                        "
+                      />
+                      <span
+                        class="badge bg-success-subtle text-success fs-6 px-3 py-2 text-nowrap"
+                        ><span id="calc-flights-val">2</span> flights</span
+                      >
+                    </div>
+                  </div>
+
+                  <div class="text-end pt-3 border-top">
+                    <button
+                      class="btn btn-primary-custom px-4"
+                      onclick="nextStep(2)"
+                    >
+                      Continue to Step 2
+                      <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="wizard-step" id="step-2">
+                  <h4 class="mb-3 text-dark">
+                    <i class="fa-solid fa-house-user text-success me-2"></i>Step
+                    2: Home Energy
+                  </h4>
+                  <p class="text-secondary small mb-4">
+                    Your household power, insulation efficiency, and heating
+                    fuels dictate substantial CO2 totals.
+                  </p>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >Average monthly electricity bill ($)</label
+                    >
+                    <div class="d-flex align-items-center gap-3">
+                      <input
+                        type="range"
+                        class="form-range"
+                        min="0"
+                        max="400"
+                        step="10"
+                        value="110"
+                        id="calc-electric-range"
+                        oninput="
+                          document.getElementById(
+                            'calc-electric-val',
+                          ).innerText = this.value
+                        "
+                      />
+                      <span
+                        class="badge bg-success-subtle text-success fs-6 px-3 py-2 text-nowrap"
+                        >$<span id="calc-electric-val">110</span></span
+                      >
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >Does your home use renewable solar panels?</label
+                    >
+                    <div class="btn-group w-100" role="group">
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="calc-solar-choice"
+                        id="solar-no"
+                        value="no"
+                        checked
+                      />
+                      <label
+                        class="btn btn-outline-secondary py-3 fw-semibold"
+                        for="solar-no"
+                        >No Solar Panels</label
+                      >
+
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="calc-solar-choice"
+                        id="solar-yes"
+                        value="yes"
+                      />
+                      <label
+                        class="btn btn-outline-secondary py-3 fw-semibold"
+                        for="solar-yes"
+                        >Solar Panel Installed</label
+                      >
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >Primary heating fuel</label
+                    >
+                    <select class="form-select py-3" id="calc-heat">
+                      <option value="gas" selected>Natural Gas Furnace</option>
+                      <option value="electric">Standard Electric Heater</option>
+                      <option value="pump">Air-Source Heat Pump (Eco)</option>
+                      <option value="oil">Fuel Oil / Propane</option>
+                    </select>
+                  </div>
+
+                  <div class="d-flex justify-content-between pt-3 border-top">
+                    <button
+                      class="btn btn-outline-custom"
+                      onclick="prevStep(1)"
+                    >
+                      <i class="fa-solid fa-arrow-left me-2"></i>Back
+                    </button>
+                    <button
+                      class="btn btn-primary-custom px-4"
+                      onclick="nextStep(3)"
+                    >
+                      Continue to Step 3
+                      <i class="fa-solid fa-arrow-right ms-2"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="wizard-step" id="step-3">
+                  <h4 class="mb-3 text-dark">
+                    <i class="fa-solid fa-basket-shopping text-success me-2"></i
+                    >Step 3: Food & Consumables
+                  </h4>
+                  <p class="text-secondary small mb-4">
+                    Food supply chains, meat consumption, and composting
+                    directly alter global greenhouse output.
+                  </p>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >Describe your typical food diet</label
+                    >
+                    <select class="form-select py-3" id="calc-diet">
+                      <option value="heavy" selected>
+                        Heavy Meat Eater (Frequent Beef/Pork)
+                      </option>
+                      <option value="average">
+                        Average Meat / Plant Balance
+                      </option>
+                      <option value="poultry">
+                        Low Beef / Poultry and Fish Only
+                      </option>
+                      <option value="vegetarian">
+                        Vegetarian (Dairy/Eggs but No Meat)
+                      </option>
+                      <option value="vegan">
+                        Vegan (Strictly Plant-Based)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >Do you actively compost organic waste?</label
+                    >
+                    <div class="btn-group w-100" role="group">
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="calc-compost"
+                        id="compost-no"
+                        value="no"
+                        checked
+                      />
+                      <label
+                        class="btn btn-outline-secondary py-3 fw-semibold"
+                        for="compost-no"
+                        >No Composting</label
+                      >
+
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="calc-compost"
+                        id="compost-yes"
+                        value="yes"
+                      />
+                      <label
+                        class="btn btn-outline-secondary py-3 fw-semibold"
+                        for="compost-yes"
+                        >Yes, Composting Active</label
+                      >
+                    </div>
+                  </div>
+
+                  <div class="mb-4">
+                    <label class="form-label fw-semibold"
+                      >Recycling habit intensity</label
+                    >
+                    <select class="form-select py-3" id="calc-recycle">
+                      <option value="none">
+                        Rarely Recycle / Toss Everything
+                      </option>
+                      <option value="some" selected>
+                        Recycle Metal & Plastic Bottles
+                      </option>
+                      <option value="full">
+                        Strictly Recycle Paper, Glass, Plastics & Electronics
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="d-flex justify-content-between pt-3 border-top">
+                    <button
+                      class="btn btn-outline-custom"
+                      onclick="prevStep(2)"
+                    >
+                      <i class="fa-solid fa-arrow-left me-2"></i>Back
+                    </button>
+                    <button
+                      class="btn btn-success px-4 fw-bold py-2 btn-primary-custom"
+                      onclick="calculateTotalCarbon()"
+                    >
+                      View Calculation
+                      <i class="fa-solid fa-square-poll-vertical ms-2"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="wizard-step" id="step-4">
+                  <div class="text-center mb-4">
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fw-semibold mb-2"
+                    >
+                      <i class="fa-solid fa-circle-check"></i> Audit Complete
+                    </span>
+                    <h3 class="fw-bold">Your Estimated Carbon Profile</h3>
+                  </div>
+
+                  <div class="row align-items-center g-4 py-3">
+                    <div class="col-md-5 text-center">
+                      <div class="gauge-container py-3">
+                        <svg viewBox="0 0 100 60" width="100%">
+                          <path
+                            d="M 10 50 A 40 40 0 0 1 90 50"
+                            fill="none"
+                            stroke="#e2e8f0"
+                            stroke-width="8"
+                            stroke-linecap="round"
+                          />
+
+                          <path
+                            d="M 10 50 A 40 40 0 0 1 90 50"
+                            fill="none"
+                            stroke="#10b981"
+                            stroke-width="8"
+                            stroke-linecap="round"
+                            stroke-dasharray="125"
+                            id="gauge-fill"
+                            stroke-dashoffset="125"
+                          />
+                        </svg>
+                        <div class="gauge-text">
+                          <span class="fs-1 fw-bold block" id="calc-total-co2"
+                            >14.2</span
+                          >
+                          <p class="text-secondary small mb-0 fw-semibold">
+                            Tons CO2 / Year
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-md-7">
+                      <h5 class="mb-3">Comparison Metrics</h5>
+
+                      <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                          <span class="fw-medium">Your Carbon Footprint</span>
+                          <span class="fw-bold text-success" id="bar-your-val"
+                            >14.2 Tons</span
+                          >
+                        </div>
+                        <div class="progress" style="height: 10px">
+                          <div
+                            class="progress-bar bg-success"
+                            role="progressbar"
+                            style="width: 71%"
+                            id="bar-your"
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div class="mb-3">
+                        <div class="d-flex justify-content-between small mb-1">
+                          <span class="text-secondary"
+                            >National Average (US)</span
+                          >
+                          <span class="fw-bold text-dark">16.0 Tons</span>
+                        </div>
+                        <div class="progress" style="height: 10px">
+                          <div
+                            class="progress-bar bg-secondary"
+                            role="progressbar"
+                            style="width: 80%"
+                          ></div>
+                        </div>
+                      </div>
+
+                      <div class="mb-4">
+                        <div class="d-flex justify-content-between small mb-1">
+                          <span class="text-secondary"
+                            >Global Sustainability Goal</span
+                          >
+                          <span class="fw-bold text-primary">2.0 Tons</span>
+                        </div>
+                        <div class="progress" style="height: 10px">
+                          <div
+                            class="progress-bar bg-primary"
+                            role="progressbar"
+                            style="width: 10%"
+                          ></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="p-3 bg-light rounded border mt-2">
+                    <h5 class="h6 mb-2 fw-bold text-dark">
+                      <i class="fa-solid fa-lightbulb text-warning me-1"></i
+                      >Customized Action Plan:
+                    </h5>
+                    <ul
+                      class="mb-0 small text-secondary ps-3"
+                      id="calc-recommendations"
+                    >
+                      <li>
+                        Swap your high electricity bill by adopting renewable
+                        solar roof paneling.
+                      </li>
+                      <li>
+                        Consider reducing standard gasoline car miles or
+                        upgrading to a hybrid vehicle.
+                      </li>
+                      <li>
+                        Reduce meat heavy portions to decrease food supply chain
+                        emissions.
+                      </li>
+                    </ul>
+                  </div>
+
+                  <div
+                    class="d-flex flex-column flex-sm-row justify-content-between gap-2 pt-4 border-top mt-4"
+                  >
+                    <button
+                      class="btn btn-outline-custom"
+                      onclick="nextStep(1)"
+                    >
+                      <i class="fa-solid fa-arrows-rotate me-2"></i>Recalculate
+                    </button>
+                    <a
+                      href="#planner"
+                      onclick="switchView('planner')"
+                      class="btn btn-primary-custom"
+                      >Go Build Your Savings Plan
+                      <i class="fa-solid fa-chevron-right ms-2"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-planner" class="app-view">
+        <div class="container py-5">
+          <div class="row align-items-center mb-5">
+            <div class="col-md-8">
+              <h1>Savings & Carbon Reduction Planner</h1>
+              <p class="text-secondary mb-0">
+                Select modern actions below to add them to your personalized
+                long-term green initiative plan. Watch your cumulative dollars
+                saved and CO2 minimized scale immediately.
+              </p>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-8">
+              <h3 class="h5 mb-3">
+                <i class="fa-solid fa-circle-plus text-success me-2"></i
+                >Available Initiatives
+              </h3>
+
+              <div id="planner-items-container">
+                <div
+                  class="planner-item d-flex align-items-center justify-content-between"
+                  onclick="togglePlannerItem(0)"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="planner-checkbox">
+                      <i class="fa-solid fa-check d-none"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1 fw-bold">Install Premium Solar Panels</h6>
+                      <p class="text-secondary mb-0 small">
+                        Generates clean home energy, offsets utility bills.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 text-nowrap"
+                      >+$1,450 / yr</span
+                    >
+                    <span
+                      class="badge bg-primary-subtle text-primary border border-primary-subtle py-1 px-2 text-nowrap mt-1 d-block"
+                      >-3,800 kg CO2</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  class="planner-item d-flex align-items-center justify-content-between"
+                  onclick="togglePlannerItem(1)"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="planner-checkbox">
+                      <i class="fa-solid fa-check d-none"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1 fw-bold">
+                        Upgrade to Energy Star Heat Pump
+                      </h6>
+                      <p class="text-secondary mb-0 small">
+                        Heats and cools home 4x more efficiently than gas
+                        boilers.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 text-nowrap"
+                      >+$380 / yr</span
+                    >
+                    <span
+                      class="badge bg-primary-subtle text-primary border border-primary-subtle py-1 px-2 text-nowrap mt-1 d-block"
+                      >-1,200 kg CO2</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  class="planner-item d-flex align-items-center justify-content-between"
+                  onclick="togglePlannerItem(2)"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="planner-checkbox">
+                      <i class="fa-solid fa-check d-none"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1 fw-bold">
+                        Switch Household Lighting to LED
+                      </h6>
+                      <p class="text-secondary mb-0 small">
+                        Saves up to 80% on smart lighting energy bills.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 text-nowrap"
+                      >+$120 / yr</span
+                    >
+                    <span
+                      class="badge bg-primary-subtle text-primary border border-primary-subtle py-1 px-2 text-nowrap mt-1 d-block"
+                      >-240 kg CO2</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  class="planner-item d-flex align-items-center justify-content-between"
+                  onclick="togglePlannerItem(3)"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="planner-checkbox">
+                      <i class="fa-solid fa-check d-none"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1 fw-bold">
+                        Adopt Smart Draft Seal Window Glaze
+                      </h6>
+                      <p class="text-secondary mb-0 small">
+                        Eliminates air leaks and keeps heating inside.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 text-nowrap"
+                      >+$160 / yr</span
+                    >
+                    <span
+                      class="badge bg-primary-subtle text-primary border border-primary-subtle py-1 px-2 text-nowrap mt-1 d-block"
+                      >-450 kg CO2</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  class="planner-item d-flex align-items-center justify-content-between"
+                  onclick="togglePlannerItem(4)"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="planner-checkbox">
+                      <i class="fa-solid fa-check d-none"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1 fw-bold">
+                        Cut Meat Portion Days (2 days/week)
+                      </h6>
+                      <p class="text-secondary mb-0 small">
+                        Lowers agricultural supply chain footprints.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 text-nowrap"
+                      >+$220 / yr</span
+                    >
+                    <span
+                      class="badge bg-primary-subtle text-primary border border-primary-subtle py-1 px-2 text-nowrap mt-1 d-block"
+                      >-320 kg CO2</span
+                    >
+                  </div>
+                </div>
+
+                <div
+                  class="planner-item d-flex align-items-center justify-content-between"
+                  onclick="togglePlannerItem(5)"
+                >
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="planner-checkbox">
+                      <i class="fa-solid fa-check d-none"></i>
+                    </div>
+                    <div>
+                      <h6 class="mb-1 fw-bold">Use Cold Water Laundry Wash</h6>
+                      <p class="text-secondary mb-0 small">
+                        Reduces direct carbon boiler heating draw by 90%.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="text-end">
+                    <span
+                      class="badge bg-success-subtle text-success border border-success-subtle py-1 px-2 text-nowrap"
+                      >+$60 / yr</span
+                    >
+                    <span
+                      class="badge bg-primary-subtle text-primary border border-primary-subtle py-1 px-2 text-nowrap mt-1 d-block"
+                      >-110 kg CO2</span
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4">
+              <div class="position-sticky" style="top: 100px">
+                <div class="impact-widget shadow">
+                  <h4 class="text-white mb-3">
+                    <i class="fa-solid fa-chart-line text-success me-2"></i>My
+                    Planned Impact
+                  </h4>
+                  <p class="text-secondary small mb-4">
+                    Toggle initiatives on the left to dynamically see your
+                    combined carbon and financial adjustments.
+                  </p>
+
+                  <div class="mb-4">
+                    <span
+                      class="text-secondary small text-uppercase fw-semibold tracking-wider d-block mb-1"
+                      >Annual Money Saved</span
+                    >
+                    <h2
+                      class="text-success fw-bold font-display"
+                      id="plan-money-saved"
+                    >
+                      $0
+                    </h2>
+                    <p class="small text-secondary mb-0">
+                      Direct reduction in energy utility overhead.
+                    </p>
+                  </div>
+
+                  <div
+                    class="mb-4 pt-3 border-top border-secondary border-opacity-25"
+                  >
+                    <span
+                      class="text-secondary small text-uppercase fw-semibold tracking-wider d-block mb-1"
+                      >Carbon Reduction</span
+                    >
+                    <h2
+                      class="text-primary fw-bold font-display"
+                      id="plan-co2-saved"
+                    >
+                      0 kg
+                    </h2>
+                    <p class="small text-secondary mb-0" id="plan-trees-calc">
+                      Equivalent to planting 0 trees per year.
+                    </p>
+                  </div>
+
+                  <div class="pt-2">
+                    <button
+                      class="btn btn-primary-custom w-100 py-3"
+                      onclick="saveEcoPlannerState()"
+                    >
+                      <i class="fa-solid fa-floppy-disk me-1"></i> Save Plan
+                      State
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-contact" class="app-view">
+        <div class="container py-5">
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <div class="eco-card p-4 p-md-5">
+                <div class="row g-5">
+                  <div class="col-md-5">
+                    <h2 class="mb-3">Get in Touch</h2>
+                    <p class="text-secondary mb-4">
+                      Have questions about connecting your Smart Meter or
+                      configuring solar tariffs? Drop our green support squad a
+                      line.
+                    </p>
+
+                    <div class="d-flex flex-column gap-3 mb-4">
+                      <div class="d-flex gap-3 align-items-center">
+                        <div
+                          class="icon-battery eco-card-icon rounded-circle flex-shrink-0"
+                        >
+                          <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div>
+                          <h6 class="mb-0 fw-bold">
+                            EcoPulse Global Headquarters
+                          </h6>
+                          <small class="text-secondary"
+                            >42 Sustainability Blvd, Green Valley</small
+                          >
+                        </div>
+                      </div>
+
+                      <div class="d-flex gap-3 align-items-center">
+                        <div
+                          class="icon-solar eco-card-icon rounded-circle flex-shrink-0"
+                        >
+                          <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div>
+                          <h6 class="mb-0 fw-bold">Support Email</h6>
+                          <small class="text-secondary"
+                            >support@ecopulse-green.org</small
+                          >
+                        </div>
+                      </div>
+
+                      <div class="d-flex gap-3 align-items-center">
+                        <div
+                          class="icon-water eco-card-icon rounded-circle flex-shrink-0"
+                        >
+                          <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                          <h6 class="mb-0 fw-bold">Helpline</h6>
+                          <small class="text-secondary"
+                            >1-800-ECO-PULSE (Mon-Fri)</small
+                          >
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="p-3 bg-light rounded border">
+                      <p class="mb-0 small text-secondary">
+                        <i
+                          class="fa-solid fa-shield-halved text-success me-1"
+                        ></i>
+                        Your personal details are protected by standard GDPR
+                        offline-first browser encryption.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div class="col-md-7 border-start border-light ps-md-4">
+                    <h3 class="h4 mb-4">Send us a Message</h3>
+                    <form
+                      id="contactForm"
+                      onsubmit="handleContactSubmit(event)"
+                    >
+                      <div class="row g-3">
+                        <div class="col-sm-6">
+                          <label
+                            for="contactName"
+                            class="form-label small fw-semibold"
+                            >Your Name</label
+                          >
+                          <input
+                            type="text"
+                            class="form-control py-2.5"
+                            id="contactName"
+                            placeholder="Alex Rivera"
+                            required
+                          />
+                        </div>
+                        <div class="col-sm-6">
+                          <label
+                            for="contactEmail"
+                            class="form-label small fw-semibold"
+                            >Email Address</label
+                          >
+                          <input
+                            type="email"
+                            class="form-control py-2.5"
+                            id="contactEmail"
+                            placeholder="alex@example.com"
+                            required
+                          />
+                        </div>
+                        <div class="col-12">
+                          <label
+                            for="contactSubject"
+                            class="form-label small fw-semibold"
+                            >Inquiry Subject</label
+                          >
+                          <select
+                            class="form-select py-2.5"
+                            id="contactSubject"
+                          >
+                            <option value="hardware">
+                              Connecting Smart Meter Hardware
+                            </option>
+                            <option value="calculator">
+                              Carbon Footprint Calculator Inquiry
+                            </option>
+                            <option value="b2b">
+                              Commercial & Corporate Tariffs
+                            </option>
+                            <option value="other">
+                              General Feedback / Other
+                            </option>
+                          </select>
+                        </div>
+                        <div class="col-12">
+                          <label
+                            for="contactMessage"
+                            class="form-label small fw-semibold"
+                            >How can we assist you?</label
+                          >
+                          <textarea
+                            class="form-control"
+                            id="contactMessage"
+                            rows="5"
+                            placeholder="Let us know your questions..."
+                            required
+                          ></textarea>
+                        </div>
+                        <div class="col-12 text-end">
+                          <button
+                            type="submit"
+                            class="btn btn-primary-custom px-4 w-100 w-sm-auto"
+                          >
+                            <i class="fa-solid fa-paper-plane me-1"></i> Send
+                            Green Message
+                          </button>
+                        </div>
+                      </div>
+                    </form>
+
+                    <div id="contactSuccess" class="text-center py-4 d-none">
+                      <div
+                        class="icon-battery eco-card-icon rounded-circle mx-auto mb-3 text-success bg-success-subtle fs-3"
+                        style="width: 60px; height: 60px"
+                      >
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                      <h4 class="fw-bold">Message Dispatched!</h4>
+                      <p class="text-secondary small">
+                        Thank you for writing. Our environmental engineers will
+                        respond within 24 working hours.
+                      </p>
+                      <button
+                        class="btn btn-outline-custom mt-2 btn-sm"
+                        onclick="resetContactForm()"
+                      >
+                        Send another message
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="py-5">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-4 col-md-6">
+            <h5 class="d-flex align-items-center gap-2">
+              <i class="fa-solid fa-leaf text-success"></i>
+              <span>EcoPulse</span>
+            </h5>
+            <p class="small text-secondary">
+              Accelerating global home sustainability with intelligent live
+              smart-meter balancing, real carbon analytics, and strategic
+              utility planning. Empowering you to go green and reduce bills
+              today.
+            </p>
+            <div class="mt-3">
+              <a
+                href="https://x.com"
+                target="_blank"
+                class="social-icon"
+                aria-label="X (formerly Twitter)"
+                ><i class="fa-brands fa-x-twitter"></i
+              ></a>
+              <a
+                href="https://github.com"
+                target="_blank"
+                class="social-icon"
+                aria-label="GitHub"
+                ><i class="fa-brands fa-github"></i
+              ></a>
+              <a
+                href="https://linkedin.com"
+                target="_blank"
+                class="social-icon"
+                aria-label="LinkedIn"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                class="social-icon"
+                aria-label="Instagram"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+            </div>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5>Navigation</h5>
+            <ul class="list-unstyled">
+              <li>
+                <a href="#home" onclick="switchView('home')" class="footer-link"
+                  >Home Portal</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#dashboard"
+                  onclick="switchView('dashboard')"
+                  class="footer-link"
+                  >Smart Meter Hub</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#calculator"
+                  onclick="switchView('calculator')"
+                  class="footer-link"
+                  >Carbon Footprint</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#planner"
+                  onclick="switchView('planner')"
+                  class="footer-link"
+                  >Savings Planner</a
+                >
+              </li>
+              <li>
+                <a
+                  href="#contact"
+                  onclick="switchView('contact')"
+                  class="footer-link"
+                  >Get Support</a
+                >
+              </li>
+            </ul>
+          </div>
+
+          <div class="col-lg-2 col-md-6">
+            <h5>Resources</h5>
+            <ul class="list-unstyled">
+              <li><a href="#" class="footer-link">Smart Meter Hardware</a></li>
+              <li><a href="#" class="footer-link">Tariff API Guides</a></li>
+              <li>
+                <a href="#" class="footer-link">Carbon Calculators API</a>
+              </li>
+              <li><a href="#" class="footer-link">State Solar Subsidies</a></li>
+              <li><a href="#" class="footer-link">Privacy Safeguard</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-4 col-md-6">
+            <h5>Green Community News</h5>
+            <p class="small text-secondary">
+              Get weekly tips, state rebates announcements, and utility price
+              hacks directly in your inbox.
+            </p>
+            <form onsubmit="handleNewsletterSubmit(event)" id="newsletterForm">
+              <div class="input-group">
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="green-advocate@example.com"
+                  aria-label="Email for newsletter"
+                  id="newsletterEmail"
+                  required
+                />
+                <button
+                  class="btn btn-success"
+                  type="submit"
+                  style="
+                    background-color: var(--color-primary);
+                    border-color: var(--color-primary);
+                    font-weight: 600;
+                  "
+                >
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <hr class="my-4 border-secondary border-opacity-25" />
+
+        <div class="row align-items-center">
+          <div class="col-md-6 text-center text-md-start small text-secondary">
+            &copy; 2026 EcoPulse Platform. All rights reserved. Made for carbon
+            neutrality.
+          </div>
+          <div
+            class="col-md-6 text-center text-md-end small text-secondary mt-2 mt-md-0"
+          >
+            <span class="me-3"
+              >Security Certified
+              <i class="fa-solid fa-lock text-success ms-1"></i
+            ></span>
+            <span>Version 2.4-stable</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script src="EcoPulse.js"></script>
+  </body>
+</html>
